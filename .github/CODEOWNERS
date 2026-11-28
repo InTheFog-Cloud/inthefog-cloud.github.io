@@ -1,0 +1,4 @@
+# Code owners for inthefog.cloud.
+# The owner reviews and owns every path. GitHub Apps cannot be listed here: the HCS platform app
+# (hcs-platform-app) publishes to main through the branch protection bypass on main instead.
+* @kristopherjturner
