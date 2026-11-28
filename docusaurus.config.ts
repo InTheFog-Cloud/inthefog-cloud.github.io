@@ -3,7 +3,7 @@ import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'InTheFog',
-  tagline: 'Find your way through hybrid cloud.',
+  tagline: 'Private cloud, out of the fog.',
   favicon: 'img/fog-mark.svg',
   url: 'https://inthefog.cloud',
   baseUrl: '/',
@@ -19,22 +19,30 @@ const config: Config = {
   } satisfies Options]],
   themeConfig: {
     image: 'img/social-card.svg',
-    colorMode: {defaultMode: 'dark', respectPrefersColorScheme: true},
+    colorMode: {defaultMode: 'light', respectPrefersColorScheme: false},
     navbar: {
       title: 'InTheFog',
       logo: {alt: '', src: 'img/fog-mark.svg'},
       items: [
-        {to: '/projects/', label: 'Projects', position: 'left'},
+        {type: 'dropdown', label: 'Platforms', position: 'left', className: 'navbar-platforms', items: [
+          {to: '/hyper-v/', label: 'Hyper-V'},
+          {to: '/azure-local/', label: 'Azure Local'},
+          {to: '/azure-arc/', label: 'Azure Arc'},
+          {to: '/operations/', label: 'Hybrid operations'},
+          {to: '/compare/', label: 'Compare'},
+        ]},
+        {to: '/tools/', label: 'Tools', position: 'left'},
         {to: '/docs/', label: 'Documentation', position: 'left'},
         {to: '/about/', label: 'About', position: 'left'},
         {href: 'https://github.com/InTheFog-Cloud', label: 'GitHub', position: 'right'},
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
-        {title: 'Explore', items: [{label: 'Projects', to: '/projects/'}, {label: 'Documentation', to: '/docs/'}]},
-        {title: 'Connected', items: [{label: 'Azure Local', href: 'https://azurelocal.cloud'}, {label: 'HCS Labs', href: 'https://labs.hybridsolutions.cloud'}]},
+        {title: 'Private cloud', items: [{label: 'Hyper-V', to: '/hyper-v/'}, {label: 'Azure Local', to: '/azure-local/'}, {label: 'Compare', to: '/compare/'}]},
+        {title: 'Across both', items: [{label: 'Azure Arc', to: '/azure-arc/'}, {label: 'Hybrid operations', to: '/operations/'}]},
+        {title: 'Explore', items: [{label: 'Tools', to: '/tools/'}, {label: 'Documentation', to: '/docs/'}, {label: 'azurelocal.cloud', href: 'https://azurelocal.cloud'}, {label: 'HCS Labs', href: 'https://labs.hybridsolutions.cloud'}]},
         {title: 'InTheFog', items: [{label: 'About', to: '/about/'}, {label: 'GitHub', href: 'https://github.com/InTheFog-Cloud'}]},
       ],
       copyright: `© ${new Date().getFullYear()} InTheFog · A Hybrid Cloud Solutions project.`,

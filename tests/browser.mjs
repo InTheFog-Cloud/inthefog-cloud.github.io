@@ -22,26 +22,27 @@ try {
   await page.keyboard.press('Tab');
   assert.match(await page.evaluate(() => document.activeElement.textContent), /Skip to main content/i);
   await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+  assert.ok(await page.getByRole('navigation', {name: 'Platforms'}).getByRole('link', {name: 'Hyper-V', exact: true}).isVisible());
   mkdirSync('.artifacts/screenshots', {recursive: true});
-  for (const theme of ['dark', 'light']) {
-    if (theme === 'light') await page.getByRole('button', {name: /Switch between dark and light mode/}).click();
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.getByRole('button', {name: /Switch between dark and light mode/}).click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
     const shot = await page.screenshot({path: `.artifacts/screenshots/home-${theme}.png`, fullPage: true, animations: 'disabled'});
     if (process.env.HCS_CAPTURE_SCREENSHOTS === '1') console.log(`HCS_SCREENSHOT:home-${theme}:${shot.toString('base64')}`);
   }
-  await page.goto('http://127.0.0.1:4173/projects/', {waitUntil: 'networkidle'});
-  await page.getByLabel('Search projects').fill('surveyor');
+  await page.goto('http://127.0.0.1:4173/tools/', {waitUntil: 'networkidle'});
+  await page.getByLabel('Search tools').fill('hyper-v surveyor');
   await page.getByLabel('Platform', {exact: true}).selectOption('Hyper-V');
-  assert.match(await page.getByRole('status').innerText(), /^1 project found$/);
+  assert.match(await page.getByRole('status').innerText(), /^1 tool found$/);
   await page.getByLabel('Platform', {exact: true}).selectOption('Azure Local');
-  assert.match(await page.getByRole('heading', {name: 'No projects match yet.'}).innerText(), /No projects/);
+  assert.match(await page.getByRole('heading', {name: 'No tools match yet.'}).innerText(), /No tools/);
   await page.getByRole('button', {name: 'Reset filters'}).click();
-  assert.equal(await page.getByRole('status').innerText(), `${catalog.length} projects found`);
-  await page.getByLabel('Search projects').focus();
+  assert.equal(await page.getByRole('status').innerText(), `${catalog.length} tools found`);
+  await page.getByLabel('Search tools').focus();
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'platform-filter');
-  for (const route of ['docs/', 'docs/azure-local/', 'docs/hyper-v/', 'docs/azure-arc/', 'docs/hybrid-operations/', 'about/']) {
+  for (const route of ['compare/', 'hyper-v/', 'azure-local/', 'azure-arc/', 'operations/', 'docs/', 'docs/azure-local/', 'docs/hyper-v/', 'docs/azure-arc/', 'docs/hybrid-operations/', 'about/']) {
     const response = await page.goto(`http://127.0.0.1:4173/${route}`, {waitUntil: 'networkidle'});
     assert.equal(response.status(), 200, route);
     assert.ok(await page.getByRole('heading', {level: 1}).count(), route);
@@ -52,14 +53,14 @@ try {
   await page.goto('http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile layout overflows');
   await page.getByRole('button', {name: /Toggle navigation bar/}).click();
-  const mobileProjects = page.locator('.navbar-sidebar').getByRole('link', {name: 'Projects', exact: true});
+  const mobileProjects = page.locator('.navbar-sidebar').getByRole('link', {name: 'Tools', exact: true});
   await mobileProjects.waitFor({state: 'visible'});
   assert.ok(await mobileProjects.isVisible());
   await mobileProjects.click();
-  await page.getByLabel('Search projects').waitFor();
+  await page.getByLabel('Search tools').waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile catalog overflows');
-  const mobile = await page.screenshot({path: '.artifacts/screenshots/projects-mobile.png', fullPage: true, animations: 'disabled'});
-  if (process.env.HCS_CAPTURE_SCREENSHOTS === '1') console.log(`HCS_SCREENSHOT:projects-mobile:${mobile.toString('base64')}`);
+  const mobile = await page.screenshot({path: '.artifacts/screenshots/tools-mobile.png', fullPage: true, animations: 'disabled'});
+  if (process.env.HCS_CAPTURE_SCREENSHOTS === '1') console.log(`HCS_SCREENSHOT:tools-mobile:${mobile.toString('base64')}`);
   assert.deepEqual(errors, [], 'Browser runtime errors');
   console.log('Browser checks passed: keyboard, themes, filtering, reset, routes, 404, mobile navigation and layout.');
 } finally {

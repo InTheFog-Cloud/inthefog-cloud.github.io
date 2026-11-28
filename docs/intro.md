@@ -16,5 +16,5 @@ so you can find the next useful step.
 - [Azure Arc](azure-arc.md): connecting infrastructure to Azure management capabilities.
 - [Hybrid operations](hybrid-operations.md): discovery, monitoring, resilience, and automation.
 
-The [project directory](/projects/) links to each project's current home and documentation.
+The [tools catalog](/tools/) links to each project's current home and documentation.
 Those destinations remain authoritative for installation instructions and supported behavior.
