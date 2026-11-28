@@ -18,7 +18,7 @@ repeat the next change with clear evidence.
 Explore [Hybrid Health Monitoring](https://labs.hybridsolutions.cloud/hybrid-health-monitoring/),
 [Hybrid Infrastructure Toolkit](https://labs.hybridsolutions.cloud/hybrid-infra-toolkit/),
 and [Vault Prospector](https://labs.hybridsolutions.cloud/vault-prospector/) in the
-[project directory](/projects/).
+[tools catalog](/tools/).
 
 Each project's documentation describes its own prerequisites, maturity, and supported
 workflows. Combine those tools around your operational needs rather than assuming a

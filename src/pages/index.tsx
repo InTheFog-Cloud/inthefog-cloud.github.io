@@ -2,30 +2,53 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import ProjectCard from '../components/ProjectCard';
-import {projects} from '../data/catalog';
+import PlatformCard from '../components/PlatformCard';
+import {projects, byName} from '../data/catalog';
+import {corePlatforms, crossPlatforms, journey} from '../data/platforms';
 
-const topics = [
-  {number: '01', name: 'Azure Local', detail: 'From deployment planning to day-two operations.', link: '/docs/azure-local/'},
-  {number: '02', name: 'Hyper-V private clouds', detail: 'Understand your estate. Design the next one.', link: '/docs/hyper-v/'},
-  {number: '03', name: 'Azure Arc', detail: 'Bring distributed infrastructure into a connected operating model.', link: '/docs/azure-arc/'},
-  {number: '04', name: 'Hybrid operations', detail: 'Monitoring, resilience, discovery, and repeatable automation.', link: '/docs/hybrid-operations/'},
-];
+const Chips = ({names}: {names: string[]}) => names.length
+  ? <>{names.map(n => { const t = byName(n); return t ? <Link key={n} className="chip-link" to={t.projectUrl}>{n}</Link> : null; })}</>
+  : <em>Guide</em>;
 
 export default function Home() {
-  return <Layout title="Find your way through hybrid cloud" description="A connected home for Azure Local, Hyper-V private clouds, Azure Arc, and hybrid infrastructure projects and documentation.">
+  return <Layout title="Private cloud, out of the fog" description="Guides, tools and labs for private clouds powered by Hyper-V and Azure Local, with Azure Arc and hybrid operations across both.">
     <main>
-      <section className="hero-fog"><div className="fog-lines" aria-hidden="true"/><div className="container hero-inner">
-        <p className="eyebrow"><span className="signal-dot"/> Hybrid cloud. A clearer view.</p>
-        <h1>Find your way<br/>through <span>hybrid cloud.</span></h1>
-        <p className="hero-copy">Projects, practical documentation, and tools for the infrastructure that lives between your datacenter and the cloud.</p>
-        <div className="hero-actions"><Link className="fog-button" to="/projects/">Explore the projects <span aria-hidden="true">↗</span></Link><Link className="text-action" to="/docs/">Start with the documentation <span aria-hidden="true">→</span></Link></div>
-        <div className="hero-footnote"><span>AZURE LOCAL</span><span>HYPER-V</span><span>AZURE ARC</span><span>HYBRID OPERATIONS</span></div>
+      <section className="home-hero"><div className="container hero-in">
+        <div>
+          <p className="eyebrow">Private and hybrid cloud engineering</p>
+          <h1>Private cloud, out of the fog.</h1>
+          <p className="lead">Guides, tools and labs for private clouds powered by <b>Hyper-V</b> and <b>Azure Local</b>, with Azure Arc and hybrid operations across both: from the first discovery session to day 2.</p>
+          <div className="cta"><Link className="btn primary" to="/hyper-v/">◫ Hyper-V private cloud</Link><Link className="btn primary" to="/azure-local/">▦ Azure Local</Link><Link className="btn" to="/compare/">Compare them</Link></div>
+        </div>
+        <div className="hero-art" aria-hidden="true"><div className="fog f1"/><div className="fog f2"/><div className="fog f3"/>
+          <div className="layers"><span className="l-top">Day 2 · Azure Arc · Monitoring · Automation</span><div className="l-mid"><span>Hyper-V<small>Windows Server</small></span><span>Azure Local<small>Managed from Azure</small></span></div><span className="l-base">Your hardware: servers, network, storage</span></div>
+        </div>
       </div></section>
-      <section className="section-space"><div className="container"><div className="section-heading"><div><p className="eyebrow">A connected field of work</p><h2>Choose your terrain.</h2></div><p>Different platforms. Shared operational challenges.<br/>A useful place to begin.</p></div>
-        <div className="topic-grid">{topics.map(topic => <Link className="topic-card" key={topic.number} to={topic.link}><span className="topic-number">{topic.number}</span><h3>{topic.name}</h3><p>{topic.detail}</p><span className="topic-arrow" aria-hidden="true">↗</span></Link>)}</div>
-      </div></section>
-      <section className="section-space featured-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">Tools with a purpose</p><h2>Start exploring.</h2></div><Link className="text-action" to="/projects/">All {projects.length} projects <span aria-hidden="true">→</span></Link></div><div className="project-grid">{projects.filter(project => project.featured).map(project => <ProjectCard key={project.name} project={project}/>)}</div></div></section>
-      <section className="container closing-note"><p className="eyebrow">Built from work in the field</p><h2>One place to find the next step.</h2><p>InTheFog brings existing projects together. Each keeps its own source, documentation, and identity, with a clearer route between them.</p><Link className="text-action" to="/about/">The idea behind InTheFog <span aria-hidden="true">→</span></Link></section>
+
+      <section className="container block"><div className="block-head"><h2>Choose your private cloud</h2><Link to="/compare/">Compare Hyper-V and Azure Local →</Link></div>
+        <div className="grid g2">{corePlatforms.map(p => <div key={p.id} className="choose-card">
+          <div className="choose-head"><span className="pi big" aria-hidden="true">{p.icon}</span><div><h3>{p.name}</h3><span className="kicker">{p.kicker}</span></div></div>
+          <p>{p.summary}</p>
+          <ul className="ticks">{p.points.map(x => <li key={x}>{x}</li>)}</ul>
+          <div className="cta"><Link className="btn primary" to={p.route}>Explore {p.name}</Link><Link className="btn" to={p.guides[0].to}>{p.guides[0].title}</Link></div>
+          <small className="muted">{projects.filter(t => t.platformTags.includes(p.tag)).length} tools</small>
+        </div>)}</div>
+      </section>
+
+      <section className="container block"><div className="block-head"><h2>Across both</h2></div>
+        <div className="grid g2">{crossPlatforms.map(p => <PlatformCard key={p.id} platform={p}/>)}</div>
+      </section>
+
+      <section className="container block"><div className="block-head"><h2>One journey, two platforms</h2><span className="muted">The same stages, with the tools for each</span></div>
+        <ol className="journey">{journey.map((s, i) => <li key={s.stage}><span className="jn">{i + 1}</span><b>{s.stage}</b>
+          <div className="jrow"><small>◫ Hyper-V</small><Chips names={s.hyperV}/></div>
+          <div className="jrow"><small>▦ Azure Local</small><Chips names={s.azureLocal}/></div>
+        </li>)}</ol>
+      </section>
+
+      <section className="container block"><div className="block-head"><h2>Featured tools</h2><Link to="/tools/">All {projects.length} tools →</Link></div>
+        <div className="grid g3">{projects.filter(p => p.featured).map(p => <ProjectCard key={p.name} project={p}/>)}</div>
+      </section>
     </main>
   </Layout>;
 }
