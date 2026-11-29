@@ -10,7 +10,7 @@
 
 ## What this repo is
 
-Public InTheFog hybrid cloud hub. Docusaurus, React, and TypeScript; curated public project catalog and introductory documentation. Private operations and planning live separately.
+Public InTheFog hybrid cloud hub. VitePress, Vue and TypeScript; curated public project catalog and introductory documentation. Private operations and planning live separately.
 
 <!-- One paragraph. What the repo is, why it exists, and what it is not. -->
 

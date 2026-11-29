@@ -1,7 +1,7 @@
-name: Validate and publish hub
+name: Validate and publish hub (VitePress)
 on:
   push:
-    branches: [main, feature/inthefog-hub]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Site checks failed' }
           npm run test:browser
           if ($LASTEXITCODE) { throw 'Browser checks failed' }
-          npm audit --audit-level=critical
+          npm audit --audit-level=high
           if ($LASTEXITCODE) { throw 'Dependency audit failed' }
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

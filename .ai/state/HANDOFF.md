@@ -1,5 +1,17 @@
 # Handoff
 
+## VitePress move - 2026-11-28
+
+The site moved from Docusaurus to VitePress 1.6.4 (owner decision, #212). The Daylight design, every page and every
+URL are kept (`/projects/` still goes to `/tools/`). Pages are Markdown under `site/` (one `index.md` per URL); the
+theme and the Vue components are in `site/.vitepress/theme/`; the catalog is `site/.vitepress/theme/data/projects.json`.
+New with VitePress: local search, a docs sidebar and outline, a sitemap, canonical and social tags on every page.
+The platform bar sits in the nav slot `nav-bar-content-after` so the keyboard order is skip link, nav, bar, content.
+Vite is overridden to 6.4.6 (VitePress 1.6 ships Vite 5 with dev-server advisories); `npm audit`: 0 findings, so the
+CI audit gate is back to `high`. The vendored braces patch is gone (braces is not in the tree any more).
+On Windows the browser test ends the preview server with `taskkill /T`, or a stale server keeps port 4173.
+
+
 ## Public launch verified - 2026-10-11
 
 The hub is deployed from main at https://inthefog.cloud/.
