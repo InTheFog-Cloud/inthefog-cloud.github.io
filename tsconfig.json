@@ -1,5 +1,17 @@
 {
-  "extends": "@docusaurus/tsconfig",
-  "compilerOptions": {"baseUrl": ".", "resolveJsonModule": true},
-  "exclude": ["build", ".artifacts"]
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "jsx": "preserve",
+    "types": ["vitepress/client"]
+  },
+  "include": ["site/.vitepress/**/*.ts", "site/.vitepress/**/*.mts", "site/.vitepress/**/*.vue"],
+  "exclude": ["node_modules", "build", "site/.vitepress/cache", "site/.vitepress/dist"]
 }

@@ -115,7 +115,7 @@ obj/
 # -----------------------------------------------------------------------------
 # MkDocs
 # -----------------------------------------------------------------------------
-site/
+# (site/ holds the VitePress source here, so the MkDocs site/ rule does not apply)
 
 # -----------------------------------------------------------------------------
 # OS artifacts
@@ -148,7 +148,8 @@ logs/
 # Project-specific additions go below this line
 # -----------------------------------------------------------------------------
 
-.docusaurus/
+site/.vitepress/cache/
+site/.vitepress/dist/
 .artifacts/
 
 # Claude Code machine-local settings
